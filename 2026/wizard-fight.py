@@ -4,8 +4,8 @@ p1_health = 100
 p2_health = 100
 
 attack_damage = 8
-defend_points = 10
-heal_restore = 7
+defend_points = 6
+heal_restore = 8
 
 print("Wizard fight!")
 
@@ -16,7 +16,14 @@ while p1_health > 0 and p2_health > 0:
     print("Player 2 health:", p2_health)
 
     p1_choice = input("Player 1 choice (A == Attack, D == Defend, H == Heal):")
-    p2_choice = random.choice(('A', 'D', 'H'))
+    p2_choice = 'A'
+    if p1_choice == 'A' or p1_choice == 'a':
+        if p2_health < 50:
+            p2_choice = 'H'
+        else: 
+            p2_choice = 'A'
+    if p1_choice == 'D' or p1_choice == 'd':
+        p2_choice = 'H'
     print("Player 2 chooses ", p2_choice)
     
     p1_damage = 0
