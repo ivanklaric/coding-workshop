@@ -19,6 +19,10 @@ while running:
 
     # Krizic
     pygame.draw.line(screen, (0, 0, 0), (220, 220), (380, 380), 7)
+    pygame.draw.line(screen, (0, 0, 0), (380, 220), (220, 380), 7)
+
+    # Kruzic
+    pygame.draw.circle(screen, (0, 0, 0), (300, 500), 85, 7)
 
     pygame.display.flip()
 
