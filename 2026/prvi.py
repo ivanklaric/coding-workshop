@@ -16,11 +16,18 @@ while not korisnik_je_pogodio:
         if pogodjeni_broj == zamisljeni_broj:
             print('Bravo, pogodio si!')
             korisnik_je_pogodio = True
+        else:
+            broj_pokusaja = broj_pokusaja + 1
 
         if pogodjeni_broj < zamisljeni_broj:
             print('Nisi pogodio, zamisljeni broj je veci')
 
         if pogodjeni_broj > zamisljeni_broj:
             print('Nisi pogodio, zamisljeni broj je manji')
-        
-        broj_pokusaja = broj_pokusaja + 1
+
+if broj_pokusaja > 10:
+    print("Los si frende")
+if broj_pokusaja < 10:
+    print("Bravo, izvrsno!")
+if broj_pokusaja == 10:
+    print("Okej si")
