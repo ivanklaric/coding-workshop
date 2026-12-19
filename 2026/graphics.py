@@ -4,25 +4,36 @@ pygame.init()
 screen = pygame.display.set_mode((600, 600))
 pygame.display.set_caption("Krizic-kruzic")
 
+def krizic(screen, r, s):
+    pygame.draw.line(screen, (0, 0, 0), (s*200 + 20, r*200 + 20), (s*200 + 180, r*200 + 180), 7)
+    pygame.draw.line(screen, (0, 0, 0), (s*200 + 180, r*200 + 20), (s*200 + 20, r*200 + 180), 7)
+
+def kruzic(screen, r, s):
+    pygame.draw.circle(screen, (0, 0, 0), (s*200 + 100, r*200 +100), 85, 7)
+
 running = True
+s = -1
+r = -1
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            if event.button == 1:  # 1 = left, 2 = middle, 3 = right
+                s = event.pos[0] // 200
+                r = event.pos[1] // 200
+
 
     screen.fill((95, 119, 212))
+    if s >= 0 and r >= 0:
+        kruzic(screen, r, s)
+
     # Grid
     pygame.draw.line(screen, (0, 0, 0), (30, 200), (570, 200), 10)
     pygame.draw.line(screen, (0, 0, 0), (30, 400), (570, 400), 10)
     pygame.draw.line(screen, (0, 0, 0), (200, 30), (200, 570), 10)
     pygame.draw.line(screen, (0, 0, 0), (400, 30), (400, 570), 10)
-
-    # Krizic
-    pygame.draw.line(screen, (0, 0, 0), (220, 220), (380, 380), 7)
-    pygame.draw.line(screen, (0, 0, 0), (380, 220), (220, 380), 7)
-
-    # Kruzic
-    pygame.draw.circle(screen, (0, 0, 0), (300, 500), 85, 7)
 
     pygame.display.flip()
 
