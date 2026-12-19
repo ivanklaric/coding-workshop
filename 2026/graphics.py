@@ -18,6 +18,8 @@ polje = [ [0, 0, 0] ,
           [0, 0, 0] , 
           [0, 0, 0] ]
 next_player = 1
+winner = 0
+font = pygame.font.Font(None, 48) 
 
 while running:
     for event in pygame.event.get():
@@ -35,6 +37,21 @@ while running:
                         next_player = 1
 
 
+    ## Check if someone won
+    # Check the rows
+    for r in range(3):
+        if polje[r][0] > 0 and polje[r][0] == polje[r][1] and polje[r][1] == polje[r][2]:
+            winner = polje[0][0]
+    # Check the columns
+    for s in range(3):
+        if polje[0][s] > 0 and polje[0][s] == polje[1][s] and polje[1][s] == polje[2][s]:
+            winner = polje[0][s]
+    # Check the diagonals
+    if polje[0][0] == polje[1][1] and polje[1][1] == polje[2][2] and polje[0][0] > 0:
+        winner = polje[0][0]
+    if polje[0][2] == polje[1][1] and polje[1][1] == polje[2][0] and polje[2][0] > 0:
+        winner = polje[0][2]
+
     screen.fill((95, 119, 212))
     for r in range(0,3):
         for s in range(0,3):
@@ -48,6 +65,16 @@ while running:
     pygame.draw.line(screen, (0, 0, 0), (30, 400), (570, 400), 10)
     pygame.draw.line(screen, (0, 0, 0), (200, 30), (200, 570), 10)
     pygame.draw.line(screen, (0, 0, 0), (400, 30), (400, 570), 10)
+
+    if winner > 0:
+        winner_name = "T"
+        if winner == 1:
+            winner_name = "X"
+        else:
+            winner_name = "O"
+        text = font.render("The winner is: " + winner_name, True, (255, 255, 255))
+        screen.blit(text, (150, 250))
+
 
     pygame.display.flip()
 
