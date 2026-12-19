@@ -27,14 +27,22 @@ while running:
             running = False
         elif event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:  # 1 = left, 2 = middle, 3 = right
-                s = event.pos[0] // 200
-                r = event.pos[1] // 200
-                if polje[r][s] == 0:
-                    polje[r][s] = next_player
-                    if next_player == 1:
-                        next_player = 2
-                    else:
-                        next_player = 1
+                if winner == 0:
+                    s = event.pos[0] // 200
+                    r = event.pos[1] // 200
+                    if polje[r][s] == 0:
+                        polje[r][s] = next_player
+                        if next_player == 1:
+                            next_player = 2
+                        else:
+                            next_player = 1
+                else:
+                    polje = [ [0, 0, 0] , 
+                            [0, 0, 0] , 
+                            [0, 0, 0] ]
+                    next_player = 1
+                    winner = 0
+
 
 
     ## Check if someone won
