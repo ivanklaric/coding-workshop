@@ -14,6 +14,10 @@ def kruzic(screen, r, s):
 running = True
 s = -1
 r = -1
+polje = [ [0, 0, 0] , 
+          [0, 0, 0] , 
+          [0, 0, 0] ]
+next_player = 1
 
 while running:
     for event in pygame.event.get():
@@ -23,11 +27,21 @@ while running:
             if event.button == 1:  # 1 = left, 2 = middle, 3 = right
                 s = event.pos[0] // 200
                 r = event.pos[1] // 200
+                if polje[r][s] == 0:
+                    polje[r][s] = next_player
+                    if next_player == 1:
+                        next_player = 2
+                    else:
+                        next_player = 1
 
 
     screen.fill((95, 119, 212))
-    if s >= 0 and r >= 0:
-        kruzic(screen, r, s)
+    for r in range(0,3):
+        for s in range(0,3):
+            if polje[r][s] == 1:
+                krizic(screen, r, s)
+            elif polje[r][s] == 2:
+                kruzic(screen, r, s)
 
     # Grid
     pygame.draw.line(screen, (0, 0, 0), (30, 200), (570, 200), 10)
